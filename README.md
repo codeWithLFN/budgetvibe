@@ -1,75 +1,42 @@
-# 🎉 BudgetVibe
+# BudgetVibe
 
-**BudgetVibe** is an AI-powered expense tracker web application designed to help users manage their finances efficiently. It allows users to log and track their expenses, gain insights into their spending patterns, and set budget goals for better financial planning.
+A React personal finance application prototype for expense tracking, budgeting and savings goals, with user and administration screens.
 
----
+## Current implementation
 
-## 🌟 Features
-- 🔒 **User Authentication**: Secure login and registration system.
-- 📊 **Expense Tracking**: Track daily, weekly, and monthly expenses.
-- 🤖 **AI Insights**: Get AI-generated insights on spending patterns and suggestions for budget optimization using the Gemini API.
-- 📱 **Responsive UI**: User-friendly and mobile-responsive interface.
-- 🎯 **Budget Goals**: Set goals for specific categories of expenses and get notified when limits are exceeded.
+- React Router navigation and login, signup, profile and protected-route components.
+- Expense and budget tracking components, savings-goal screens and admin management/analytics pages.
+- Experimental Appwrite-based budget code alongside Mongoose user models, a MongoDB service and JWT authentication helpers.
 
----
+This repository is a work in progress: some dashboard and budget views are placeholders. The Appwrite integration is incomplete (the budget tracker imports a service and package not present in this checkout), and MongoDB/authentication need a dedicated server-side implementation. Password reset is not implemented. AI-generated insights were an original project goal and are not verified in the current source.
 
-## 🛠 Technologies Used
-- **Frontend**: React, Vite
-- **Backend**: Appwrite
-- **Database**: Appwrite Database
-- **Authentication**: Appwrite Authentication
-- **AI/ML**: Gemini API for AI insights
-- **Other Tools**: Git, GitHub, Visual Studio Code
+## Technology
 
----
+React 18, Vite 6, React Router, Tailwind CSS, Chart.js, Mongoose and JWT helpers.
 
-## 🚀 Getting Started
+## Local development
 
-### Prerequisites
-Ensure you have the following installed:
-- [Node.js](https://nodejs.org/)
-- [npm](https://www.npmjs.com/)
-- [Appwrite](https://appwrite.io/) (self-hosted or cloud)
-- [Gemini API](https://gemini.com/) for AI insights
-- (Optional) Any database (Appwrite Database)
+Install Node.js and npm, then:
 
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/codeWithLFN/BudgetVibe.git
-   cd BudgetVibe
-   ```
+```sh
+npm ci
+npm run dev
+```
 
-2. Install dependencies for the frontend:
-   ```bash
-   npm install
-   ```
+Open the URL printed by Vite. The repository includes `.env.example` with the former Appwrite client settings; the environment and missing services need to be reconciled before every screen can work. Do not put database passwords, signing secrets or AI service credentials in browser-exposed Vite variables.
 
-3. Set up your Appwrite server (either self-hosted or use Appwrite's cloud platform):
-   - If self-hosted, follow the [Appwrite installation guide](https://appwrite.io/docs/installation).
-   - Create your Appwrite project and obtain the necessary API keys.
+```sh
+npm run lint
+npm run build
+```
 
-4. Set up the Gemini API:
-   - Create an account with Gemini and generate your API keys.
-   - Configure the API keys in the `.env` file.
+These are the available project scripts; the incomplete service integration may prevent a full build.
 
-5. Configure Appwrite:
-   - Create a `.env` file in the root of the project and add your Appwrite configuration, including the API endpoint and project ID.
+## Structure
 
-6. Run the application:
-   ```bash
-   npm run dev
-   ```
+- `src/pages/` — application and admin routes
+- `src/components/` — forms, budget, savings, layout and route guards
+- `src/context/`, `src/hooks/` — authentication state
+- `src/services/`, `src/models/` — experimental data and account logic
 
-The app should now be running on [http://localhost:3000](http://localhost:3000).
-
----
-
-## 🤝 Contributing
-Feel free to fork the repository, submit issues, and create pull requests. We welcome contributions from the community to improve the app!
-
----
-
-## 🙏 Acknowledgements
-Special thanks to [React](https://reactjs.org/), [Vite](https://vitejs.dev/), [Appwrite](https://appwrite.io/), and [Gemini API](https://gemini.com/) for providing the technologies that made this app possible.
-
+Contributions and issue reports are welcome. Next steps are a consistent backend, authenticated persistence, and validation of the dashboard and finance workflows.
